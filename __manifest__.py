@@ -28,6 +28,7 @@
         'views/isd_media_views.xml',
         'views/isd_media_category_views.xml',
         'views/isd_media_tag_views.xml',
+        'views/isd_media_cleanup_rule_views.xml',
         'views/res_config_settings_views.xml',
         # Wizard
         'wizard/api_documentation_wizard_views.xml',

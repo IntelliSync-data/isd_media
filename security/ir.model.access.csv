@@ -7,3 +7,5 @@ access_isd_media_tag_user,isd.media.tag.user,model_isd_media_tag,group_media_use
 access_isd_media_tag_admin,isd.media.tag.admin,model_isd_media_tag,group_media_admin,1,1,1,1
 access_isd_media_allowed_origin_admin,isd.media.allowed_origin.admin,model_isd_media_allowed_origin,group_media_admin,1,1,1,1
 access_isd_media_api_doc_wizard_admin,isd.media.api.doc.wizard.admin,model_isd_media_api_doc_wizard,group_media_admin,1,1,1,1
+access_isd_media_cleanup_rule_admin,isd.media.cleanup.rule.admin,model_isd_media_cleanup_rule,group_media_admin,1,1,1,1
+access_isd_media_cleanup_rule_system,isd.media.cleanup.rule.system,model_isd_media_cleanup_rule,base.group_system,1,1,1,1

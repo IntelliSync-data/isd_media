@@ -3,7 +3,7 @@ import logging
 import time
 import os
 
-from .base import StorageProvider
+from .base import DEFAULT_PREFIX, StorageProvider, clean_prefix
 
 _logger = logging.getLogger(__name__)
 
@@ -31,16 +31,16 @@ class S3StorageProvider(StorageProvider):
     def _get_bucket(self):
         return self.ICP.get_param('isd_media.s3_bucket_name', '')
 
-    def _generate_key(self, file_name):
+    def _generate_key(self, file_name, prefix=DEFAULT_PREFIX):
         timestamp = str(time.time()).encode()
         name_hash = hashlib.sha256(timestamp + file_name.encode()).hexdigest()[:16]
         ext = os.path.splitext(file_name)[1] or ''
-        return f"media/{name_hash}{ext}"
+        return f"{clean_prefix(prefix)}/{name_hash}{ext}"
 
-    def upload(self, file_data, file_name, mime_type):
+    def upload(self, file_data, file_name, mime_type, prefix=DEFAULT_PREFIX):
         client = self._get_client()
         bucket = self._get_bucket()
-        storage_key = self._generate_key(file_name)
+        storage_key = self._generate_key(file_name, prefix)
 
         client.put_object(
             Bucket=bucket,
@@ -79,3 +79,20 @@ class S3StorageProvider(StorageProvider):
             return f"{endpoint_url.rstrip('/')}/{bucket}/{storage_key}"
 
         return f"https://{bucket}.s3.{region}.amazonaws.com/{storage_key}"
+
+    def is_configured(self):
+        return bool(self._get_bucket() and self.ICP.get_param('isd_media.s3_access_key', ''))
+
+    def delete_older_than(self, prefix, before):
+        prefix = clean_prefix(prefix)
+        client = self._get_client()
+        bucket = self._get_bucket()
+        old = []
+        for page in client.get_paginator('list_objects_v2').paginate(Bucket=bucket, Prefix=f'{prefix}/'):
+            old += [{'Key': item['Key']} for item in page.get('Contents', [])
+                    if item['LastModified'] < before]
+        for start in range(0, len(old), 1000):  # the most one call takes
+            client.delete_objects(Bucket=bucket, Delete={'Objects': old[start:start + 1000], 'Quiet': True})
+        if old:
+            _logger.info("S3 storage: deleted %d old file(s) of %s/ in %s", len(old), prefix, bucket)
+        return len(old)

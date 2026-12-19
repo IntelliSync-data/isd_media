@@ -160,6 +160,24 @@
                         </setting>
                     </block>
 
+                    <!-- Cleanup -->
+                    <block title="Cleanup" id="isd_media_cleanup">
+                        <setting string="Delete old files"
+                                 help="Rules give a folder and how many days its files are kept, like isd_photobooth for the photos of the photo booths. The media library folder (media) is never cleaned.">
+                            <div class="content-group">
+                                <div class="mt8">
+                                    <button name="action_open_cleanup_rules" type="object"
+                                            string="Cleanup Rules" class="btn-link" icon="fa-arrow-right"/>
+                                </div>
+                                <div class="mt8">
+                                    <button name="action_clean_old_media" type="object"
+                                            string="Delete old files now" class="btn-primary" icon="fa-trash"
+                                            confirm="Delete now the files older than the days of each active rule? This cannot be undone."/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
                     <!-- Allowed Origins -->
                     <block title="Allowed Origins" id="isd_media_origins">
                         <setting string="Allowed Origins" help="Domains allowed to access the Media API. Leave empty to allow all.">

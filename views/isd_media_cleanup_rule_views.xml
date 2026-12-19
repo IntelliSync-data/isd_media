@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="isd_media_cleanup_rule_view_list" model="ir.ui.view">
+        <field name="name">isd.media.cleanup.rule.list</field>
+        <field name="model">isd.media.cleanup.rule</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <header>
+                    <button name="action_clean_now" type="object" string="Clean now"
+                            icon="fa-trash" class="btn-primary"
+                            confirm="Delete now the files of the selected folders that are older than their days? This cannot be undone."/>
+                </header>
+                <field name="prefix" placeholder="isd_photobooth"/>
+                <field name="days"/>
+                <field name="last_run"/>
+                <field name="last_deleted"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_isd_media_cleanup_rule" model="ir.actions.act_window">
+        <field name="name">Cleanup Rules</field>
+        <field name="path">media-cleanup</field>
+        <field name="res_model">isd.media.cleanup.rule</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Delete old files by folder</p>
+            <p>A rule deletes the files of a folder that are older than its days, in the local
+                storage and in S3. Modules that keep files here, like ISD PhotoBooth, add theirs.</p>
+        </field>
+    </record>
+</odoo>

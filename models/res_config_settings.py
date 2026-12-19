@@ -100,6 +100,12 @@ class ResConfigSettings(models.TransientModel):
         ICP.set_param('isd_media.s3_public_base_url', self.isd_media_s3_public_base_url or '')
         ICP.set_param('isd_media.s3_use_ssl', str(self.isd_media_s3_use_ssl))
 
+    def action_open_cleanup_rules(self):
+        return self.env['ir.actions.act_window']._for_xml_id('isd_media.action_isd_media_cleanup_rule')
+
+    def action_clean_old_media(self):
+        return self.env['isd.media.cleanup.rule'].action_clean_now()
+
     def action_view_api_documentation(self):
         return {
             'name': 'API Documentation',
