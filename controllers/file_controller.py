@@ -17,7 +17,7 @@ class IsdMediaFileController(http.Controller):
         """Serve media thumbnail publicly."""
         media = request.env['isd.media'].sudo().browse(media_id)
         if not media.exists() or not media.thumbnail:
-            return request.not_found()
+            raise request.not_found()
 
         image_data = base64.b64decode(media.thumbnail)
         headers = [
@@ -39,10 +39,10 @@ class IsdMediaFileController(http.Controller):
         real_media_dir = os.path.realpath(media_dir)
         real_file_path = os.path.realpath(file_path)
         if not real_file_path.startswith(real_media_dir):
-            return request.not_found()
+            raise request.not_found()
 
         if not os.path.exists(file_path):
-            return request.not_found()
+            raise request.not_found()
 
         import mimetypes
         mime_type = mimetypes.guess_type(file_path)[0] or 'application/octet-stream'
