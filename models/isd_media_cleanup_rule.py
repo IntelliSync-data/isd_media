@@ -24,9 +24,10 @@ class IsdMediaCleanupRule(models.Model):
     last_run = fields.Datetime(readonly=True)
     last_deleted = fields.Integer('Deleted last time', readonly=True)
 
-    _sql_constraints = [
-        ('prefix_unique', 'unique(prefix)', 'There is already a rule for this folder.'),
-    ]
+    _prefix_unique = models.Constraint(
+        'unique(prefix)',
+        'There is already a rule for this folder.',
+    )
 
     @api.model_create_multi
     def create(self, vals_list):

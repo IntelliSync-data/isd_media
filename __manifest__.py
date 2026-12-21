@@ -1,6 +1,6 @@
 {
     'name': 'Media Service (by ISD)',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': 'ISD Modules',
     'summary': 'Centralized Media Service for ISD Platform',
     'description': """

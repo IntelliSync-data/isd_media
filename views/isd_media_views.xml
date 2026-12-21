@@ -146,7 +146,7 @@
                 <filter name="not_published" string="Not Published" domain="[('is_published', '=', False)]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_type" string="Type" context="{'group_by': 'media_type'}"/>
                     <filter name="group_provider" string="Storage" context="{'group_by': 'storage_provider'}"/>
                     <filter name="group_create_date" string="Create Date" context="{'group_by': 'create_date:month'}"/>

@@ -167,8 +167,18 @@ class IsdMedia(models.Model):
                 record.is_published = record.publish_from <= now <= record.publish_to
 
     def _search_is_published(self, operator, value):
+        # Odoo 19 hands '= True' over as 'in {True}' (Odoo 18 as it was written)
+        if operator in ('=', '!='):
+            operator, value = ('in' if operator == '=' else 'not in'), [value]
+        if operator not in ('in', 'not in'):
+            return NotImplemented
+        wanted = {bool(v) for v in value}
+        if operator == 'not in':
+            wanted = {True, False} - wanted
+        if len(wanted) != 1:
+            return [] if wanted else [('id', '=', False)]
         now = fields.Datetime.now()
-        if (operator == '=' and value) or (operator == '!=' and not value):
+        if True in wanted:
             return [
                 '|', '&', ('publish_from', '=', False), ('publish_to', '=', False),
                 '|', '&', ('publish_from', '<=', now), ('publish_to', '=', False),
